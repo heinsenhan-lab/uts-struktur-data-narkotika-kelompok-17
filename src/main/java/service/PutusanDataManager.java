@@ -1,4 +1,3 @@
-
 package service;
 
 import datastructure.DynamicArray;
@@ -41,7 +40,6 @@ public class PutusanDataManager {
         rebuildStructures();
     }
 
-    // Membuat salinan objek Putusan.
     private Putusan salinPutusan(Putusan p) {
         if (p == null) {
             throw new IllegalArgumentException("Putusan tidak boleh null");
@@ -67,7 +65,6 @@ public class PutusanDataManager {
         );
     }
 
-    // Menyalin seluruh data.
     private DynamicArray<Putusan> salinSemuaData() {
         DynamicArray<Putusan> copy = new DynamicArray<>();
 
@@ -78,7 +75,20 @@ public class PutusanDataManager {
         return copy;
     }
 
-    // Membangun seluruh struktur data internal.
+    private int cariIndex(String caseId) {
+        if (caseId == null || caseId.trim().isEmpty()) {
+            return -1;
+        }
+
+        for (int i = 0; i < data.size(); i++) {
+            if (data.get(i).getCaseId().equalsIgnoreCase(caseId.trim())) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
     private void rebuildStructures() {
         binaryTree = new BinaryTree<>();
         bst = new PutusanBST();
@@ -98,16 +108,68 @@ public class PutusanDataManager {
 
         graph = graphService.buildGraph(data);
         traversal = new GraphTraversal<>();
-
         mstResult = kruskalMST.findMST(graph);
     }
 
-    // Mengembalikan salinan data.
+    // Menambahkan putusan baru.
+    public boolean tambahPutusan(Putusan putusan) {
+        if (putusan == null) {
+            throw new IllegalArgumentException("Putusan tidak boleh null");
+        }
+
+        if (cariIndex(putusan.getCaseId()) != -1) {
+            return false;
+        }
+
+        data.add(salinPutusan(putusan));
+        rebuildStructures();
+
+        return true;
+    }
+
+    // Menghapus putusan berdasarkan Case ID.
+    public boolean hapusPutusan(String caseId) {
+        int index = cariIndex(caseId);
+
+        if (index == -1) {
+            return false;
+        }
+
+        data.remove(index);
+        rebuildStructures();
+
+        return true;
+    }
+
+    // Mengubah putusan berdasarkan Case ID lama.
+    public boolean ubahPutusan(String caseId, Putusan putusanBaru) {
+        if (putusanBaru == null) {
+            throw new IllegalArgumentException("Putusan tidak boleh null");
+        }
+
+        int indexLama = cariIndex(caseId);
+
+        if (indexLama == -1) {
+            return false;
+        }
+
+        int indexBaru = cariIndex(putusanBaru.getCaseId());
+
+        // Case ID baru tidak boleh dimiliki putusan lain.
+        if (indexBaru != -1 && indexBaru != indexLama) {
+            return false;
+        }
+
+        data.set(indexLama, salinPutusan(putusanBaru));
+        rebuildStructures();
+
+        return true;
+    }
+
     public DynamicArray<Putusan> getData() {
         return salinSemuaData();
     }
 
-    // Mengembalikan Binary Tree baru dengan objek salinan.
     public BinaryTree<Putusan> getBinaryTree() {
         BinaryTree<Putusan> copy = new BinaryTree<>();
 
@@ -118,7 +180,6 @@ public class PutusanDataManager {
         return copy;
     }
 
-    // Mengembalikan BST baru dengan objek salinan.
     public PutusanBST getBst() {
         PutusanBST copy = new PutusanBST();
 
@@ -129,7 +190,6 @@ public class PutusanDataManager {
         return copy;
     }
 
-    // Mengembalikan AVL Tree baru dengan objek salinan.
     public AVLTree<Putusan> getAvlTree() {
         AVLTree<Putusan> copy = new AVLTree<>(
                 (a, b) -> a.getCaseId()
@@ -143,12 +203,10 @@ public class PutusanDataManager {
         return copy;
     }
 
-    // Mengembalikan Graph baru dengan objek salinan.
     public Graph<Putusan> getGraph() {
         return graphService.buildGraph(salinSemuaData());
     }
 
-    // Mengembalikan hasil MST dari Graph salinan.
     public KruskalResult<Putusan> getMstResult() {
         Graph<Putusan> graphCopy =
                 graphService.buildGraph(salinSemuaData());
@@ -156,7 +214,6 @@ public class PutusanDataManager {
         return kruskalMST.findMST(graphCopy);
     }
 
-    // BFS menghasilkan objek Putusan salinan.
     public DynamicArray<Putusan> bfs(String startKey) {
         DynamicArray<Putusan> hasil =
                 traversal.bfs(graph, startKey);
@@ -170,7 +227,6 @@ public class PutusanDataManager {
         return copy;
     }
 
-    // DFS menghasilkan objek Putusan salinan.
     public DynamicArray<Putusan> dfs(String startKey) {
         DynamicArray<Putusan> hasil =
                 traversal.dfs(graph, startKey);
