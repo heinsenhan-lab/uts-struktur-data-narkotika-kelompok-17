@@ -31,8 +31,6 @@ public class PutusanDataManager {
 
         this.data = new DynamicArray<>();
 
-        // Salin setiap objek agar data internal tidak menggunakan
-        // referensi objek yang sama dengan data dari luar.
         for (int i = 0; i < initialData.size(); i++) {
             this.data.add(salinPutusan(initialData.get(i)));
         }
@@ -69,7 +67,18 @@ public class PutusanDataManager {
         );
     }
 
-    // Membangun ulang seluruh struktur data.
+    // Menyalin seluruh data.
+    private DynamicArray<Putusan> salinSemuaData() {
+        DynamicArray<Putusan> copy = new DynamicArray<>();
+
+        for (int i = 0; i < data.size(); i++) {
+            copy.add(salinPutusan(data.get(i)));
+        }
+
+        return copy;
+    }
+
+    // Membangun seluruh struktur data internal.
     private void rebuildStructures() {
         binaryTree = new BinaryTree<>();
         bst = new PutusanBST();
@@ -93,43 +102,86 @@ public class PutusanDataManager {
         mstResult = kruskalMST.findMST(graph);
     }
 
-    // Mengembalikan salinan data, bukan referensi data internal.
+    // Mengembalikan salinan data.
     public DynamicArray<Putusan> getData() {
-        DynamicArray<Putusan> copy = new DynamicArray<>();
+        return salinSemuaData();
+    }
+
+    // Mengembalikan Binary Tree baru dengan objek salinan.
+    public BinaryTree<Putusan> getBinaryTree() {
+        BinaryTree<Putusan> copy = new BinaryTree<>();
 
         for (int i = 0; i < data.size(); i++) {
-            copy.add(salinPutusan(data.get(i)));
+            copy.insert(salinPutusan(data.get(i)));
         }
 
         return copy;
     }
 
-    public BinaryTree<Putusan> getBinaryTree() {
-        return binaryTree;
-    }
-
+    // Mengembalikan BST baru dengan objek salinan.
     public PutusanBST getBst() {
-        return bst;
+        PutusanBST copy = new PutusanBST();
+
+        for (int i = 0; i < data.size(); i++) {
+            copy.insert(salinPutusan(data.get(i)));
+        }
+
+        return copy;
     }
 
+    // Mengembalikan AVL Tree baru dengan objek salinan.
     public AVLTree<Putusan> getAvlTree() {
-        return avlTree;
+        AVLTree<Putusan> copy = new AVLTree<>(
+                (a, b) -> a.getCaseId()
+                        .compareToIgnoreCase(b.getCaseId())
+        );
+
+        for (int i = 0; i < data.size(); i++) {
+            copy.insert(salinPutusan(data.get(i)));
+        }
+
+        return copy;
     }
 
+    // Mengembalikan Graph baru dengan objek salinan.
     public Graph<Putusan> getGraph() {
-        return graph;
+        return graphService.buildGraph(salinSemuaData());
     }
 
+    // Mengembalikan hasil MST dari Graph salinan.
     public KruskalResult<Putusan> getMstResult() {
-        return mstResult;
+        Graph<Putusan> graphCopy =
+                graphService.buildGraph(salinSemuaData());
+
+        return kruskalMST.findMST(graphCopy);
     }
 
+    // BFS menghasilkan objek Putusan salinan.
     public DynamicArray<Putusan> bfs(String startKey) {
-        return traversal.bfs(graph, startKey);
+        DynamicArray<Putusan> hasil =
+                traversal.bfs(graph, startKey);
+
+        DynamicArray<Putusan> copy = new DynamicArray<>();
+
+        for (int i = 0; i < hasil.size(); i++) {
+            copy.add(salinPutusan(hasil.get(i)));
+        }
+
+        return copy;
     }
 
+    // DFS menghasilkan objek Putusan salinan.
     public DynamicArray<Putusan> dfs(String startKey) {
-        return traversal.dfs(graph, startKey);
+        DynamicArray<Putusan> hasil =
+                traversal.dfs(graph, startKey);
+
+        DynamicArray<Putusan> copy = new DynamicArray<>();
+
+        for (int i = 0; i < hasil.size(); i++) {
+            copy.add(salinPutusan(hasil.get(i)));
+        }
+
+        return copy;
     }
 
     public int size() {

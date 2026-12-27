@@ -132,4 +132,61 @@ class PutusanDataManagerTest {
         // Data internal manager seharusnya tetap sama.
         assertEquals("P001", manager.getData().get(0).getCaseId());
     }
+
+
+    @Test
+    void testGetterStrukturTidakMengubahDataInternal() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        // Ubah objek melalui Binary Tree.
+        manager.getBinaryTree()
+                .levelOrder()
+                .get(0)
+                .setCaseId("P999");
+
+        // Ubah objek melalui Graph.
+        manager.getGraph()
+                .getVertices()
+                .get(0)
+                .setCaseId("P888");
+
+        // Ubah objek melalui BFS.
+        manager.bfs("P001")
+                .get(0)
+                .setCaseId("P777");
+
+        // Pastikan data internal tetap utuh.
+        assertEquals("P001", manager.getData().get(0).getCaseId());
+        assertEquals(3, manager.size());
+    }
+
+    @Test
+    void testGetterBstDanAvlTidakMengubahDataInternal() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        manager.getBst()
+                .search("P001")
+                .setCaseId("P999");
+
+        manager.getAvlTree()
+                .search(buatPutusan("P001", "Ganja", "Pasal 111", 10))
+                .setCaseId("P888");
+
+        assertEquals("P001", manager.getData().get(0).getCaseId());
+    }
+
+    @Test
+    void testDFSResultTidakMengubahDataInternal() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        manager.dfs("P001")
+                .get(0)
+                .setCaseId("P999");
+
+        assertEquals("P001", manager.getData().get(0).getCaseId());
+    }
+
 }
