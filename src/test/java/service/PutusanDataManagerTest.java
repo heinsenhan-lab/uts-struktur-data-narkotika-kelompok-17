@@ -100,4 +100,36 @@ class PutusanDataManagerTest {
         assertEquals(0, manager.getGraph().getVertexCount());
         assertEquals(0, manager.getMstResult().getSelectedEdges().size());
     }
+
+    @Test
+    void testGetDataTidakMengubahDataInternal() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        // Ambil salinan data dari manager.
+        DynamicArray<Putusan> dataSalinan = manager.getData();
+
+        // Ubah objek pada data salinan.
+        dataSalinan.get(0).setCaseId("P999");
+
+        // Pastikan data internal manager tidak berubah.
+        DynamicArray<Putusan> dataAsli = manager.getData();
+
+        assertEquals("P001", dataAsli.get(0).getCaseId());
+        assertEquals(3, manager.size());
+    }
+
+    @Test
+    void testConstructorTidakMenggunakanReferensiDataLuar() {
+        DynamicArray<Putusan> dataAwal = buatData();
+
+        PutusanDataManager manager =
+                new PutusanDataManager(dataAwal);
+
+        // Ubah objek dari data awal setelah manager dibuat.
+        dataAwal.get(0).setCaseId("P999");
+
+        // Data internal manager seharusnya tetap sama.
+        assertEquals("P001", manager.getData().get(0).getCaseId());
+    }
 }

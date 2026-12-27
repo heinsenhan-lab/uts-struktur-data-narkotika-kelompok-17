@@ -31,8 +31,10 @@ public class PutusanDataManager {
 
         this.data = new DynamicArray<>();
 
+        // Salin setiap objek agar data internal tidak menggunakan
+        // referensi objek yang sama dengan data dari luar.
         for (int i = 0; i < initialData.size(); i++) {
-            this.data.add(initialData.get(i));
+            this.data.add(salinPutusan(initialData.get(i)));
         }
 
         this.graphService = new PutusanGraphService();
@@ -41,6 +43,33 @@ public class PutusanDataManager {
         rebuildStructures();
     }
 
+    // Membuat salinan objek Putusan.
+    private Putusan salinPutusan(Putusan p) {
+        if (p == null) {
+            throw new IllegalArgumentException("Putusan tidak boleh null");
+        }
+
+        return new Putusan(
+                p.getCaseId(),
+                p.getNomorPerkara(),
+                p.getPengadilan(),
+                p.getTanggalPutusan(),
+                p.getTerdakwaKode(),
+                p.getJenisNarkotika(),
+                p.getBeratBarangBuktiGram(),
+                p.getPasalDakwaan(),
+                p.getPasalTerbukti(),
+                p.getTuntutanBulan(),
+                p.getVonisBulan(),
+                p.getDendaRupiah(),
+                p.getBarangBukti(),
+                p.getKeadaanMemberatkan(),
+                p.getKeadaanMeringankan(),
+                p.getSourcePages()
+        );
+    }
+
+    // Membangun ulang seluruh struktur data.
     private void rebuildStructures() {
         binaryTree = new BinaryTree<>();
         bst = new PutusanBST();
@@ -64,11 +93,12 @@ public class PutusanDataManager {
         mstResult = kruskalMST.findMST(graph);
     }
 
+    // Mengembalikan salinan data, bukan referensi data internal.
     public DynamicArray<Putusan> getData() {
         DynamicArray<Putusan> copy = new DynamicArray<>();
 
         for (int i = 0; i < data.size(); i++) {
-            copy.add(data.get(i));
+            copy.add(salinPutusan(data.get(i)));
         }
 
         return copy;
