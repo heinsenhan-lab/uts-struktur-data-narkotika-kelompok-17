@@ -1,10 +1,18 @@
 
 import datastructure.AuditStack;
 import datastructure.DynamicArray;
+import graph.Graph;
+import graph.GraphTraversal;
 import model.Putusan;
+import mst.KruskalResult;
+import mst.WeightedEdge;
 import repository.CsvReader;
 import service.LaporanService;
 import service.PutusanDataManager;
+import tree.AVLTree;
+import tree.BinarySearchTree;
+import tree.BinaryTree;
+import tree.PutusanBST;
 
 import java.io.File;
 import java.io.IOException;
@@ -90,6 +98,27 @@ public class Main {
                 case 14:
                     ubahData();
                     break;
+                case 15:
+                    demoBinaryTree();
+                    break;
+                case 16:
+                    demoBST();
+                    break;
+                case 17:
+                    demoAVL();
+                    break;
+                case 18:
+                    tampilkanGraph();
+                    break;
+                case 19:
+                    demoBFS();
+                    break;
+                case 20:
+                    demoDFS();
+                    break;
+                case 21:
+                    demoKruskal();
+                    break;
                 case 0:
                     riwayat.push("Program ditutup.");
                     berjalan = false;
@@ -104,6 +133,10 @@ public class Main {
             }
         }
     }
+
+    // ==========================================
+    // MEMUAT DATA
+    // ==========================================
 
     private static void muatData() {
         try {
@@ -132,14 +165,18 @@ public class Main {
         }
     }
 
-    // Memperbarui salinan data aplikasi dari manager.
     private static void perbaruiData() {
         data = dataManager.getData();
     }
 
+    // ==========================================
+    // MENU UTAMA
+    // ==========================================
+
     private static void tampilkanMenu() {
         System.out.println("----------------------------------------------");
         System.out.println("MENU UTAMA");
+        System.out.println("--------------- FITUR UTS --------------------");
         System.out.println("1.  Tampilkan seluruh data");
         System.out.println("2.  Tambah data putusan");
         System.out.println("3.  Hapus data berdasarkan Case ID");
@@ -154,9 +191,23 @@ public class Main {
         System.out.println("12. Tampilkan riwayat aktivitas");
         System.out.println("13. Ekspor hasil ke TXT/CSV");
         System.out.println("14. Ubah data putusan");
+
+        System.out.println("--------------- FITUR UAS --------------------");
+        System.out.println("15. Demo Binary Tree");
+        System.out.println("16. Demo Binary Search Tree (BST)");
+        System.out.println("17. Demo AVL Tree");
+        System.out.println("18. Tampilkan Graph");
+        System.out.println("19. Demo Breadth First Search (BFS)");
+        System.out.println("20. Demo Depth First Search (DFS)");
+        System.out.println("21. Demo Kruskal Minimum Spanning Tree");
+
         System.out.println("0.  Keluar");
         System.out.println("----------------------------------------------");
     }
+
+    // ==========================================
+    // FITUR UTS
+    // ==========================================
 
     private static void tampilkanSemuaData() {
         System.out.println("\nDAFTAR SELURUH PUTUSAN");
@@ -608,6 +659,296 @@ public class Main {
         }
     }
 
+    // ==========================================
+    // FITUR UAS: BINARY TREE
+    // ==========================================
+
+    private static void demoBinaryTree() {
+        System.out.println("\n========== DEMO BINARY TREE ==========");
+
+        BinaryTree<Putusan> tree = dataManager.getBinaryTree();
+
+        System.out.println("Jumlah node : " + tree.size());
+        System.out.println("Tinggi tree : " + tree.height());
+
+        System.out.println("\nPreorder:");
+        tampilkanUrutan(tree.preorder());
+
+        System.out.println("\nInorder:");
+        tampilkanUrutan(tree.inorder());
+
+        System.out.println("\nPostorder:");
+        tampilkanUrutan(tree.postorder());
+
+        System.out.println("\nLevel Order:");
+        tampilkanUrutan(tree.levelOrder());
+
+        riwayat.push("Menjalankan demo Binary Tree.");
+    }
+
+    // ==========================================
+    // FITUR UAS: BINARY SEARCH TREE
+    // ==========================================
+
+    private static void demoBST() {
+        System.out.println("\n========== DEMO BINARY SEARCH TREE ==========");
+
+        PutusanBST bst = dataManager.getBst();
+        BinarySearchTree<Putusan> tree = bst.getTree();
+
+        System.out.println("Jumlah node : " + bst.size());
+        System.out.println("Tinggi BST  : " + bst.height());
+
+        System.out.println("\nTraversal Inorder (berdasarkan Case ID):");
+        tampilkanUrutan(tree.inorder());
+
+        System.out.println("\nTraversal Preorder:");
+        tampilkanUrutan(tree.preorder());
+
+        System.out.println("\nTraversal Postorder:");
+        tampilkanUrutan(tree.postorder());
+
+        String caseId = bacaTeksWajib("\nMasukkan Case ID untuk pencarian BST: ");
+
+        bst.resetComparisons();
+        Putusan hasil = bst.search(caseId);
+
+        if (hasil != null) {
+            System.out.println("Data ditemukan:");
+            tampilkanDetail(hasil);
+        } else {
+            System.out.println("Data tidak ditemukan.");
+        }
+
+        System.out.println("Jumlah perbandingan: " + bst.getComparisons());
+
+        riwayat.push("Menjalankan demo BST.");
+    }
+
+    // ==========================================
+    // FITUR UAS: AVL TREE
+    // ==========================================
+
+    private static void demoAVL() {
+        System.out.println("\n========== DEMO AVL TREE ==========");
+
+        AVLTree<Putusan> avl = dataManager.getAvlTree();
+
+        System.out.println("Jumlah node       : " + avl.size());
+        System.out.println("Tinggi AVL        : " + avl.height());
+
+        System.out.println("\nTraversal Inorder:");
+        tampilkanUrutan(avl.inorder());
+
+        System.out.println("\nTraversal Preorder:");
+        tampilkanUrutan(avl.preorder());
+
+        System.out.println("\nTraversal Postorder:");
+        tampilkanUrutan(avl.postorder());
+
+        System.out.println("\nStatistik AVL:");
+        System.out.println("Jumlah perbandingan : " + avl.getComparisons());
+        System.out.println("Rotasi kiri         : " + avl.getLeftRotations());
+        System.out.println("Rotasi kanan        : " + avl.getRightRotations());
+        System.out.println("Total rotasi        : " + avl.getTotalRotations());
+
+        riwayat.push("Menjalankan demo AVL Tree.");
+    }
+
+    // ==========================================
+    // FITUR UAS: GRAPH
+    // ==========================================
+
+    private static void tampilkanGraph() {
+        System.out.println("\n========== DEMO GRAPH ==========");
+
+        Graph<Putusan> graph = dataManager.getGraph();
+
+        System.out.println("Jumlah vertex : " + graph.getVertexCount());
+        System.out.println("Jumlah edge   : " + graph.getEdgeCount());
+
+        System.out.println("\nDaftar Vertex dan Tetangga:");
+
+        DynamicArray<Putusan> vertices = graph.getVertices();
+
+        for (int i = 0; i < vertices.size(); i++) {
+            Putusan p = vertices.get(i);
+
+            System.out.println("\nVertex: " + p.getCaseId());
+
+            DynamicArray<Putusan> neighbors =
+                    graph.getNeighbors(p.getCaseId());
+
+            if (neighbors.isEmpty()) {
+                System.out.println("  Tidak memiliki tetangga (isolated vertex).");
+            } else {
+                for (int j = 0; j < neighbors.size(); j++) {
+                    System.out.println("  -> " + neighbors.get(j).getCaseId());
+                }
+            }
+        }
+
+        System.out.println("\nAturan hubungan Graph:");
+        System.out.println("- Jenis narkotika sama; atau");
+        System.out.println("- Pasal terbukti sama.");
+
+        riwayat.push("Menampilkan Graph.");
+    }
+
+    // ==========================================
+    // FITUR UAS: BFS
+    // ==========================================
+
+    private static void demoBFS() {
+        System.out.println("\n========== DEMO BREADTH FIRST SEARCH ==========");
+
+        Graph<Putusan> graph = dataManager.getGraph();
+
+        String startKey = bacaTeksWajib("Masukkan Case ID titik awal BFS: ");
+
+        GraphTraversal<Putusan> traversal = new GraphTraversal<>();
+
+        DynamicArray<Putusan> hasil = traversal.bfs(graph, startKey);
+
+        if (hasil.isEmpty()) {
+            System.out.println("Vertex awal tidak ditemukan atau hasil kosong.");
+            return;
+        }
+
+        System.out.println("\nUrutan BFS:");
+        tampilkanUrutan(hasil);
+
+        System.out.println("\nStatistik BFS:");
+        System.out.println("Vertex dikunjungi : "
+                + traversal.getVisitedVertexCount());
+        System.out.println("Edge diperiksa    : "
+                + traversal.getExaminedEdgeCount());
+
+        riwayat.push("Menjalankan BFS dari " + startKey + ".");
+    }
+
+    // ==========================================
+    // FITUR UAS: DFS
+    // ==========================================
+
+    private static void demoDFS() {
+        System.out.println("\n========== DEMO DEPTH FIRST SEARCH ==========");
+
+        Graph<Putusan> graph = dataManager.getGraph();
+
+        String startKey = bacaTeksWajib("Masukkan Case ID titik awal DFS: ");
+
+        GraphTraversal<Putusan> traversal = new GraphTraversal<>();
+
+        DynamicArray<Putusan> hasil = traversal.dfs(graph, startKey);
+
+        if (hasil.isEmpty()) {
+            System.out.println("Vertex awal tidak ditemukan atau hasil kosong.");
+            return;
+        }
+
+        System.out.println("\nUrutan DFS:");
+        tampilkanUrutan(hasil);
+
+        System.out.println("\nStatistik DFS:");
+        System.out.println("Vertex dikunjungi : "
+                + traversal.getVisitedVertexCount());
+        System.out.println("Edge diperiksa    : "
+                + traversal.getExaminedEdgeCount());
+
+        riwayat.push("Menjalankan DFS dari " + startKey + ".");
+    }
+
+    // ==========================================
+    // FITUR UAS: KRUSKAL MST
+    // ==========================================
+
+    private static void demoKruskal() {
+        System.out.println("\n========== DEMO KRUSKAL MST ==========");
+
+        KruskalResult<Putusan> hasil = dataManager.getMstResult();
+
+        DynamicArray<WeightedEdge<Putusan>> selected =
+                hasil.getSelectedEdges();
+
+        DynamicArray<WeightedEdge<Putusan>> rejected =
+                hasil.getRejectedEdges();
+
+        System.out.println("\nEdge Terpilih:");
+
+        for (int i = 0; i < selected.size(); i++) {
+            WeightedEdge<Putusan> edge = selected.get(i);
+
+            System.out.println(
+                    edge.getSource().getCaseId()
+                            + " -- "
+                            + edge.getDestination().getCaseId()
+                            + " | Bobot: "
+                            + edge.getWeight()
+            );
+        }
+
+        System.out.println("\nEdge Ditolak:");
+
+        for (int i = 0; i < rejected.size(); i++) {
+            WeightedEdge<Putusan> edge = rejected.get(i);
+
+            System.out.println(
+                    edge.getSource().getCaseId()
+                            + " -- "
+                            + edge.getDestination().getCaseId()
+                            + " | Bobot: "
+                            + edge.getWeight()
+            );
+        }
+
+        System.out.println("\nHasil Kruskal:");
+        System.out.println("Vertex             : " + data.size());
+        System.out.println("Edge terpilih      : " + selected.size());
+        System.out.println("Edge ditolak       : " + rejected.size());
+        System.out.println("Jumlah komponen    : " + hasil.getComponentCount());
+        System.out.println("Total bobot        : " + hasil.getTotalWeight());
+
+        if (hasil.getComponentCount() <= 1) {
+            System.out.println("Status: Minimum Spanning Tree (MST).");
+        } else {
+            System.out.println("Status: Minimum Spanning Forest (MSF).");
+        }
+
+        System.out.println(
+                "Bobot dihitung dari selisih absolut vonis dalam bulan."
+        );
+
+        riwayat.push("Menjalankan Kruskal MST.");
+    }
+
+    // ==========================================
+    // HELPER TRAVERSAL
+    // ==========================================
+
+    private static void tampilkanUrutan(DynamicArray<Putusan> hasil) {
+        if (hasil == null || hasil.isEmpty()) {
+            System.out.println("Tidak ada data.");
+            return;
+        }
+
+        for (int i = 0; i < hasil.size(); i++) {
+            Putusan p = hasil.get(i);
+
+            System.out.print(p.getCaseId());
+
+            if (i < hasil.size() - 1) {
+                System.out.print(" -> ");
+            }
+        }
+
+        System.out.println();
+    }
+
+    // ==========================================
+    // HELPER PENCARIAN DAN SALIN DATA
+    // ==========================================
+
     private static int cariIndexCaseId(String caseId) {
         for (int i = 0; i < data.size(); i++) {
             if (data.get(i).getCaseId().equalsIgnoreCase(caseId)) {
@@ -635,6 +976,10 @@ public class Main {
 
         return salinan;
     }
+
+    // ==========================================
+    // HELPER INPUT
+    // ==========================================
 
     private static String bacaTeksWajib(String pesan) {
         while (true) {
@@ -716,6 +1061,10 @@ public class Main {
             }
         }
     }
+
+    // ==========================================
+    // HELPER FORMAT
+    // ==========================================
 
     private static String aman(String teks) {
         return teks == null || teks.isBlank() ? "Tidak tersedia" : teks;

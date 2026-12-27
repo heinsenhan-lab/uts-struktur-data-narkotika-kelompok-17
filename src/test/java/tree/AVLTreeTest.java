@@ -146,4 +146,68 @@ class AVLTreeTest {
         assertEquals(0, tree.size());
         assertEquals(0, tree.height());
     }
+    @Test
+    void testKeseimbanganSetelahPenghapusan() {
+        AVLTree<Integer> tree = createTree();
+
+        int[] values = {
+                50, 30, 70, 20, 40, 60, 80,
+                10, 25, 35, 45, 55, 65, 75, 90
+        };
+
+        for (int value : values) {
+            tree.insert(value);
+        }
+
+        // Periksa keseimbangan sebelum penghapusan.
+        assertBalanced(tree);
+
+        int[] deletedValues = {
+                10, 25, 30, 70, 50, 90
+        };
+
+        for (int value : deletedValues) {
+            assertTrue(tree.delete(value));
+
+            // Periksa keseimbangan setelah setiap penghapusan.
+            assertBalanced(tree);
+        }
+
+        assertEquals(9, tree.size());
+    }
+
+    @Test
+    void testRotasiSetelahPenghapusan() {
+        AVLTree<Integer> tree = createTree();
+
+        tree.insert(4);
+        tree.insert(2);
+        tree.insert(6);
+        tree.insert(1);
+        tree.insert(3);
+        tree.insert(5);
+        tree.insert(7);
+        tree.insert(8);
+
+        assertTrue(tree.delete(1));
+        assertTrue(tree.delete(3));
+
+        assertBalanced(tree);
+
+        assertEquals(6, tree.size());
+    }
+    private void assertBalanced(AVLTree<Integer> tree) {
+        for (int i = 0; i < tree.inorder().size(); i++) {
+            Integer value = tree.inorder().get(i);
+
+            int balanceFactor = tree.getBalanceFactor(value);
+
+            assertTrue(
+                    balanceFactor >= -1 && balanceFactor <= 1,
+                    "Node " + value +
+                            " tidak seimbang. Balance factor: " +
+                            balanceFactor
+            );
+        }
+    }
 }
