@@ -1,8 +1,10 @@
+
 import datastructure.AuditStack;
 import datastructure.DynamicArray;
 import model.Putusan;
 import repository.CsvReader;
 import service.LaporanService;
+import service.PutusanDataManager;
 
 import java.io.File;
 import java.io.IOException;
@@ -17,12 +19,14 @@ public class Main {
     private static final String CSV_PATH = "data/putusan-50.csv";
 
     private static final Scanner input = new Scanner(System.in);
-    private static final DynamicArray<Putusan> data = new DynamicArray<>();
+    private static DynamicArray<Putusan> data = new DynamicArray<>();
     private static DynamicArray<Putusan> hasilTerakhir = new DynamicArray<>();
 
-    private static final AuditStack<String> riwayat = new AuditStack<>();
+    private static PutusanDataManager dataManager;
 
+    private static final AuditStack<String> riwayat = new AuditStack<>();
     private static final LaporanService laporanService = new LaporanService();
+
     private static final NumberFormat formatRupiah =
             NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
 
@@ -83,6 +87,9 @@ public class Main {
                 case 13:
                     eksporData();
                     break;
+                case 14:
+                    ubahData();
+                    break;
                 case 0:
                     riwayat.push("Program ditutup.");
                     berjalan = false;
@@ -103,9 +110,8 @@ public class Main {
             CsvReader reader = new CsvReader();
             DynamicArray<Putusan> hasilBaca = reader.readCsv(CSV_PATH);
 
-            for (int i = 0; i < hasilBaca.size(); i++) {
-                data.add(hasilBaca.get(i));
-            }
+            dataManager = new PutusanDataManager(hasilBaca);
+            perbaruiData();
 
             System.out.println("==============================================");
             System.out.println(" APLIKASI PENGELOLAAN DATA PUTUSAN NARKOTIKA");
@@ -126,6 +132,11 @@ public class Main {
         }
     }
 
+    // Memperbarui salinan data aplikasi dari manager.
+    private static void perbaruiData() {
+        data = dataManager.getData();
+    }
+
     private static void tampilkanMenu() {
         System.out.println("----------------------------------------------");
         System.out.println("MENU UTAMA");
@@ -142,6 +153,7 @@ public class Main {
         System.out.println("11. Urutkan berdasarkan vonis");
         System.out.println("12. Tampilkan riwayat aktivitas");
         System.out.println("13. Ekspor hasil ke TXT/CSV");
+        System.out.println("14. Ubah data putusan");
         System.out.println("0.  Keluar");
         System.out.println("----------------------------------------------");
     }
@@ -203,21 +215,8 @@ public class Main {
         System.out.println("====================================");
     }
 
-    private static void tambahData() {
-        System.out.println("\nTAMBAH DATA PUTUSAN");
-
-        String caseId = bacaTeksWajib("Case ID: ");
-        if (cariIndexCaseId(caseId) >= 0) {
-            System.out.println("Case ID sudah digunakan. Data tidak ditambahkan.");
-            return;
-        }
-
+    private static Putusan inputPutusan(String caseId) {
         String nomorPerkara = bacaTeksWajib("Nomor perkara: ");
-        if (cariIndexNomorPerkara(nomorPerkara) >= 0) {
-            System.out.println("Nomor perkara sudah ada. Data tidak ditambahkan.");
-            return;
-        }
-
         String pengadilan = bacaTeksWajib("Pengadilan: ");
         LocalDate tanggal = bacaTanggal("Tanggal putusan (YYYY-MM-DD): ");
         String terdakwaKode = bacaTeksWajib("Kode terdakwa (contoh: Terdakwa-051): ");
@@ -233,35 +232,110 @@ public class Main {
         String meringankan = bacaTeksWajib("Keadaan meringankan: ");
         String halaman = bacaTeksWajib("Halaman sumber: ");
 
-        Putusan baru = new Putusan(
+        return new Putusan(
                 caseId, nomorPerkara, pengadilan, tanggal, terdakwaKode,
                 jenis, berat, pasalDakwaan, pasalTerbukti, tuntutan,
                 vonis, denda, barangBukti, memberatkan, meringankan, halaman
         );
+    }
 
-        data.add(baru);
-        hasilTerakhir = salinData(data);
-        riwayat.push("Menambahkan perkara " + caseId + ".");
-        System.out.println("Data berhasil ditambahkan ke DynamicArray.");
-        System.out.println("Jumlah data sekarang: " + data.size());
+    private static void tambahData() {
+        System.out.println("\nTAMBAH DATA PUTUSAN");
+
+        String caseId = bacaTeksWajib("Case ID: ");
+
+        if (cariIndexCaseId(caseId) >= 0) {
+            System.out.println("Case ID sudah digunakan. Data tidak ditambahkan.");
+            return;
+        }
+
+        Putusan baru = inputPutusan(caseId);
+
+        if (cariIndexNomorPerkara(baru.getNomorPerkara()) >= 0) {
+            System.out.println("Nomor perkara sudah ada. Data tidak ditambahkan.");
+            return;
+        }
+
+        if (dataManager.tambahPutusan(baru)) {
+            perbaruiData();
+            hasilTerakhir = salinData(data);
+            riwayat.push("Menambahkan perkara " + caseId + ".");
+            System.out.println("Data berhasil ditambahkan.");
+            System.out.println("Seluruh struktur data telah diperbarui.");
+            System.out.println("Jumlah data sekarang: " + data.size());
+        } else {
+            System.out.println("Data gagal ditambahkan. Periksa Case ID.");
+        }
     }
 
     private static void hapusData() {
         System.out.println("\nHAPUS DATA PUTUSAN");
-        String caseId = bacaTeksWajib("Masukkan Case ID yang akan dihapus: ");
 
+        String caseId = bacaTeksWajib("Masukkan Case ID yang akan dihapus: ");
         int index = cariIndexCaseId(caseId);
+
         if (index < 0) {
             System.out.println("Data dengan Case ID tersebut tidak ditemukan.");
             riwayat.push("Gagal menghapus data " + caseId + " (tidak ditemukan).");
             return;
         }
 
-        Putusan terhapus = data.remove(index);
-        hasilTerakhir = salinData(data);
-        riwayat.push("Menghapus perkara " + terhapus.getCaseId() + ".");
-        System.out.println("Data berhasil dihapus menggunakan operasi remove DynamicArray.");
-        System.out.println("Jumlah data sekarang: " + data.size());
+        if (dataManager.hapusPutusan(caseId)) {
+            perbaruiData();
+            hasilTerakhir = salinData(data);
+            riwayat.push("Menghapus perkara " + caseId + ".");
+            System.out.println("Data berhasil dihapus.");
+            System.out.println("Seluruh struktur data telah diperbarui.");
+            System.out.println("Jumlah data sekarang: " + data.size());
+        } else {
+            System.out.println("Data gagal dihapus.");
+        }
+    }
+
+    private static void ubahData() {
+        System.out.println("\nUBAH DATA PUTUSAN");
+
+        String caseIdLama = bacaTeksWajib("Masukkan Case ID yang akan diubah: ");
+        int indexLama = cariIndexCaseId(caseIdLama);
+
+        if (indexLama < 0) {
+            System.out.println("Data dengan Case ID tersebut tidak ditemukan.");
+            riwayat.push("Gagal mengubah data " + caseIdLama + " (tidak ditemukan).");
+            return;
+        }
+
+        System.out.println("\nData saat ini:");
+        tampilkanDetail(data.get(indexLama));
+
+        System.out.println("\nMasukkan data pengganti.");
+        String caseIdBaru = bacaTeksWajib("Case ID baru: ");
+
+        int indexIdBaru = cariIndexCaseId(caseIdBaru);
+
+        if (indexIdBaru >= 0 && indexIdBaru != indexLama) {
+            System.out.println("Case ID baru sudah digunakan.");
+            return;
+        }
+
+        Putusan baru = inputPutusan(caseIdBaru);
+
+        int indexNomor = cariIndexNomorPerkara(baru.getNomorPerkara());
+
+        if (indexNomor >= 0 && indexNomor != indexLama) {
+            System.out.println("Nomor perkara sudah digunakan oleh data lain.");
+            return;
+        }
+
+        if (dataManager.ubahPutusan(caseIdLama, baru)) {
+            perbaruiData();
+            hasilTerakhir = salinData(data);
+            riwayat.push("Mengubah perkara " + caseIdLama + " menjadi " + caseIdBaru + ".");
+            System.out.println("Data berhasil diubah.");
+            System.out.println("Seluruh struktur data telah diperbarui.");
+            System.out.println("Jumlah data sekarang: " + data.size());
+        } else {
+            System.out.println("Data gagal diubah. Periksa Case ID.");
+        }
     }
 
     private static void cariBerdasarkanCaseId() {
@@ -353,7 +427,6 @@ public class Main {
         for (int i = 0; i < data.size(); i++) {
             double berat = data.get(i).getBeratBarangBuktiGram();
 
-            // Nilai 0 berarti berat netto tidak tersedia, sehingga tidak ikut rentang.
             if (berat > 0 && berat >= minimum && berat <= maksimum) {
                 hasil.add(data.get(i));
             }
@@ -398,7 +471,6 @@ public class Main {
         for (int i = 0; i < data.size(); i++) {
             int vonis = data.get(i).getVonisBulan();
 
-            // Nilai 0 menandakan vonis tidak tersedia, bukan vonis nol bulan.
             if (vonis > 0 && vonis >= minimum && vonis <= maksimum) {
                 hasil.add(data.get(i));
             }
@@ -450,6 +522,7 @@ public class Main {
 
     private static void tampilkanUrutanVonis() {
         System.out.println("\nDATA DIURUTKAN BERDASARKAN VONIS (TERKECIL)");
+
         DynamicArray<Putusan> hasilUrut =
                 laporanService.urutkanBerdasarkanVonis(data);
 
@@ -468,8 +541,6 @@ public class Main {
             return;
         }
 
-        // Isi stack dipindahkan sementara, ditampilkan, lalu dikembalikan.
-        // Dengan begitu riwayat tidak hilang setelah ditampilkan.
         DynamicArray<String> sementara = new DynamicArray<>();
 
         while (!riwayat.isEmpty()) {
@@ -489,8 +560,8 @@ public class Main {
         System.out.println("\nEKSPOR DATA");
         System.out.println("1. Ekspor hasil pencarian/filter terakhir");
         System.out.println("2. Ekspor seluruh data");
-        int pilihanData = bacaInt("Pilih sumber data: ");
 
+        int pilihanData = bacaInt("Pilih sumber data: ");
         DynamicArray<Putusan> sumber;
 
         if (pilihanData == 1) {
@@ -509,6 +580,7 @@ public class Main {
 
         System.out.println("1. TXT");
         System.out.println("2. CSV");
+
         int format = bacaInt("Pilih format: ");
 
         File folderOutput = new File("output");

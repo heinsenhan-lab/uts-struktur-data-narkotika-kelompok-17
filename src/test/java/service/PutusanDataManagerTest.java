@@ -189,4 +189,104 @@ class PutusanDataManagerTest {
         assertEquals("P001", manager.getData().get(0).getCaseId());
     }
 
+    @Test
+    void testTambahPutusanMemperbaruiSeluruhStruktur() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        Putusan baru = buatPutusan(
+                "P004", "Kokain", "Pasal 112", 30
+        );
+
+        assertTrue(manager.tambahPutusan(baru));
+
+        assertEquals(4, manager.size());
+        assertEquals(4, manager.getData().size());
+        assertEquals(4, manager.getBinaryTree().size());
+        assertEquals(4, manager.getBst().size());
+        assertEquals(4, manager.getAvlTree().size());
+        assertEquals(4, manager.getGraph().getVertexCount());
+
+        assertNotNull(manager.getBst().search("P004"));
+    }
+
+    @Test
+    void testTambahPutusanMenolakCaseIdDuplikat() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        Putusan duplikat = buatPutusan(
+                "P001", "Kokain", "Pasal 999", 50
+        );
+
+        assertFalse(manager.tambahPutusan(duplikat));
+
+        assertEquals(3, manager.size());
+        assertEquals(3, manager.getGraph().getVertexCount());
+    }
+
+    @Test
+    void testHapusPutusanMemperbaruiSeluruhStruktur() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        assertTrue(manager.hapusPutusan("P002"));
+
+        assertEquals(2, manager.size());
+        assertEquals(2, manager.getBinaryTree().size());
+        assertEquals(2, manager.getBst().size());
+        assertEquals(2, manager.getAvlTree().size());
+        assertEquals(2, manager.getGraph().getVertexCount());
+
+        assertNull(manager.getBst().search("P002"));
+        assertEquals(1, manager.getMstResult().getSelectedEdges().size());
+        assertEquals(30, manager.getMstResult().getTotalWeight());
+    }
+
+    @Test
+    void testUbahPutusanMemperbaruiGraphDanMST() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        Putusan perubahan = buatPutusan(
+                "P002", "Heroin", "Pasal 999", 50
+        );
+
+        assertTrue(manager.ubahPutusan("P002", perubahan));
+
+        assertEquals(3, manager.size());
+        assertEquals(3, manager.getGraph().getVertexCount());
+
+        // P002 tidak lagi terhubung dengan putusan lain.
+        assertEquals(2, manager.getMstResult().getComponentCount());
+        assertEquals(1, manager.getMstResult().getSelectedEdges().size());
+        assertEquals(30, manager.getMstResult().getTotalWeight());
+
+        assertEquals(
+                "Heroin",
+                manager.getData().get(1).getJenisNarkotika()
+        );
+    }
+
+    @Test
+    void testUbahPutusanMenolakCaseIdDuplikat() {
+        PutusanDataManager manager =
+                new PutusanDataManager(buatData());
+
+        Putusan perubahan = buatPutusan(
+                "P002", "Heroin", "Pasal 999", 50
+        );
+
+        // Mengubah P002 menjadi P001 harus ditolak.
+        Putusan duplikat = buatPutusan(
+                "P001", "Heroin", "Pasal 999", 50
+        );
+
+        assertFalse(manager.ubahPutusan("P002", duplikat));
+
+        assertEquals(3, manager.size());
+        assertEquals("P002", manager.getData().get(1).getCaseId());
+    }
+
+
 }
