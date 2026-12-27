@@ -1,4 +1,3 @@
-
 package graph;
 
 import datastructure.AuditStack;
@@ -7,11 +6,29 @@ import datastructure.Queue;
 
 public class GraphTraversal<T> {
 
+    private int visitedVertexCount;
+    private int examinedEdgeCount;
+
+    public int getVisitedVertexCount() {
+        return visitedVertexCount;
+    }
+
+    public int getExaminedEdgeCount() {
+        return examinedEdgeCount;
+    }
+
     // Breadth First Search
     public DynamicArray<T> bfs(Graph<T> graph, String startKey) {
+        visitedVertexCount = 0;
+        examinedEdgeCount = 0;
+
         DynamicArray<T> result = new DynamicArray<>();
         DynamicArray<String> visited = new DynamicArray<>();
         Queue<T> queue = new Queue<>();
+
+        if (graph == null || startKey == null) {
+            return result;
+        }
 
         T start = graph.search(startKey);
 
@@ -25,13 +42,15 @@ public class GraphTraversal<T> {
         while (!queue.isEmpty()) {
             T current = queue.dequeue();
             result.add(current);
+            visitedVertexCount++;
 
             String currentKey = getKey(graph, current);
-
             DynamicArray<T> neighbors =
                     graph.getNeighbors(currentKey);
 
             for (int i = 0; i < neighbors.size(); i++) {
+                examinedEdgeCount++;
+
                 T neighbor = neighbors.get(i);
                 String neighborKey = getKey(graph, neighbor);
 
@@ -47,9 +66,16 @@ public class GraphTraversal<T> {
 
     // Depth First Search
     public DynamicArray<T> dfs(Graph<T> graph, String startKey) {
+        visitedVertexCount = 0;
+        examinedEdgeCount = 0;
+
         DynamicArray<T> result = new DynamicArray<>();
         DynamicArray<String> visited = new DynamicArray<>();
         AuditStack<T> stack = new AuditStack<>();
+
+        if (graph == null || startKey == null) {
+            return result;
+        }
 
         T start = graph.search(startKey);
 
@@ -69,12 +95,14 @@ public class GraphTraversal<T> {
 
             visited.add(currentKey);
             result.add(current);
+            visitedVertexCount++;
 
             DynamicArray<T> neighbors =
                     graph.getNeighbors(currentKey);
 
-            // Dibalik agar urutan kunjungan konsisten
             for (int i = neighbors.size() - 1; i >= 0; i--) {
+                examinedEdgeCount++;
+
                 T neighbor = neighbors.get(i);
                 String neighborKey = getKey(graph, neighbor);
 
@@ -101,13 +129,10 @@ public class GraphTraversal<T> {
     }
 
     private String getKey(Graph<T> graph, T data) {
-        // Mengambil key melalui pencarian seluruh vertex
         for (int i = 0; i < graph.getVertexCount(); i++) {
             T vertex = graph.getVertices().get(i);
 
             if (vertex == data) {
-                // Identitas objek digunakan untuk menemukan key.
-                // Implementasi key akan disediakan oleh Graph.
                 return graph.getKey(data);
             }
         }

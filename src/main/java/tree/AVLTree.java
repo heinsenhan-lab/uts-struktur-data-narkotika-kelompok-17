@@ -10,6 +10,8 @@ public class AVLTree<T> {
     private final Comparator<T> comparator;
     private int comparisons;
     private int size;
+    private int leftRotations;
+    private int rightRotations;
 
     private static class Node<T> {
         T data;
@@ -25,7 +27,9 @@ public class AVLTree<T> {
 
     public AVLTree(Comparator<T> comparator) {
         if (comparator == null) {
-            throw new IllegalArgumentException("Comparator tidak boleh null");
+            throw new IllegalArgumentException(
+                    "Comparator tidak boleh null"
+            );
         }
 
         this.comparator = comparator;
@@ -46,7 +50,11 @@ public class AVLTree<T> {
         return inserted[0];
     }
 
-    private Node<T> insertRecursive(Node<T> node, T data, boolean[] inserted) {
+    private Node<T> insertRecursive(
+            Node<T> node,
+            T data,
+            boolean[] inserted
+    ) {
         if (node == null) {
             inserted[0] = true;
             return new Node<>(data);
@@ -96,7 +104,11 @@ public class AVLTree<T> {
         return deleted[0];
     }
 
-    private Node<T> deleteRecursive(Node<T> node, T key, boolean[] deleted) {
+    private Node<T> deleteRecursive(
+            Node<T> node,
+            T key,
+            boolean[] deleted
+    ) {
         if (node == null) {
             return null;
         }
@@ -187,6 +199,8 @@ public class AVLTree<T> {
     }
 
     private Node<T> rotateRight(Node<T> y) {
+        rightRotations++;
+
         Node<T> x = y.left;
         Node<T> temp = x.right;
 
@@ -200,6 +214,8 @@ public class AVLTree<T> {
     }
 
     private Node<T> rotateLeft(Node<T> x) {
+        leftRotations++;
+
         Node<T> y = x.right;
         Node<T> temp = y.left;
 
@@ -250,10 +266,29 @@ public class AVLTree<T> {
         comparisons = 0;
     }
 
+    public int getLeftRotations() {
+        return leftRotations;
+    }
+
+    public int getRightRotations() {
+        return rightRotations;
+    }
+
+    public int getTotalRotations() {
+        return leftRotations + rightRotations;
+    }
+
+    public void resetRotations() {
+        leftRotations = 0;
+        rightRotations = 0;
+    }
+
     public void clear() {
         root = null;
         size = 0;
         comparisons = 0;
+        leftRotations = 0;
+        rightRotations = 0;
     }
 
     public DynamicArray<T> inorder() {
@@ -262,7 +297,10 @@ public class AVLTree<T> {
         return result;
     }
 
-    private void inorderRecursive(Node<T> node, DynamicArray<T> result) {
+    private void inorderRecursive(
+            Node<T> node,
+            DynamicArray<T> result
+    ) {
         if (node == null) {
             return;
         }
@@ -278,7 +316,10 @@ public class AVLTree<T> {
         return result;
     }
 
-    private void preorderRecursive(Node<T> node, DynamicArray<T> result) {
+    private void preorderRecursive(
+            Node<T> node,
+            DynamicArray<T> result
+    ) {
         if (node == null) {
             return;
         }
@@ -294,7 +335,10 @@ public class AVLTree<T> {
         return result;
     }
 
-    private void postorderRecursive(Node<T> node, DynamicArray<T> result) {
+    private void postorderRecursive(
+            Node<T> node,
+            DynamicArray<T> result
+    ) {
         if (node == null) {
             return;
         }
