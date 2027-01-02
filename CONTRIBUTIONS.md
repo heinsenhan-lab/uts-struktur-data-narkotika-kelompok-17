@@ -1,6 +1,6 @@
 # CONTRIBUTIONS
 
-Dokumen ini menjelaskan pembagian tugas, kontribusi teknis, aktivitas kolaborasi, serta riwayat pengembangan aplikasi **Sistem Pengelolaan Data Putusan Narkotika** dalam rangka memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Struktur Data.
+Dokumen ini menjelaskan pembagian tugas, kontribusi teknis, aktivitas kolaborasi, serta riwayat pengembangan aplikasi **Sistem Pengelolaan Data Putusan Narkotika** dalam rangka memenuhi tugas Ujian Tengah Semester (UTS) dan Ujian Akhir Semester (UAS) mata kuliah Struktur Data.
 
 Repository: [uts-struktur-data-narkotika-kelompok-17](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17)
 
@@ -13,11 +13,11 @@ Repository: [uts-struktur-data-narkotika-kelompok-17](https://github.com/heinsen
 
 ## 2. Riwayat Kontribusi Pengembangan UTS
 
-Pengembangan proyek UAS merupakan kelanjutan dari proyek UTS. Pada tahap UTS, kedua anggota mengembangkan fondasi aplikasi, pengelolaan data putusan, pembacaan dataset, serta dokumentasi.
+Pengembangan UAS merupakan kelanjutan dari proyek UTS. Pada tahap UTS, kedua anggota mengembangkan fondasi aplikasi, pengelolaan data putusan, pembacaan dataset, pengujian, dan dokumentasi.
 
 ### 2.1 Farhan Nugi Dwirafif
 
-Kontribusi:
+**Kontribusi teknis:**
 - Menyiapkan dan mengembangkan model data `Putusan`.
 - Mengimplementasikan struktur data generik `AuditStack`.
 - Mengembangkan fitur pencarian dan penyaringan data.
@@ -37,7 +37,7 @@ Kontribusi:
 - [PR #18 – Implement Search and Filter Service](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/18)
 - [PR #20 – Add 50 PDF Court Decision Datasets](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/20)
 
-**Review yang diberikan:**
+**Technical review yang diberikan:**
 - [Review PR #14 – DynamicArray](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/14)
 - [Review PR #17 – CSV Reader](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/17)
 - [Review PR #19 – Aggregation and Export](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/19)
@@ -45,7 +45,7 @@ Kontribusi:
 
 ### 2.2 Muhammad Nurul Iman
 
-Kontribusi:
+**Kontribusi teknis:**
 - Mengimplementasikan struktur data generik `DynamicArray`.
 - Mengembangkan fitur pembacaan data CSV.
 - Mengembangkan fitur agregasi dan ekspor laporan.
@@ -71,7 +71,7 @@ Kontribusi:
 - [PR #24 – Finalize README and AI Usage Disclosure](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/24)
 - [PR #25 – Complete AI Usage Disclosure](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/25)
 
-**Review yang diberikan:**
+**Technical review yang diberikan:**
 - [Review PR #13 – Putusan Model](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/13)
 - [Review PR #15 – AuditStack](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/15)
 - [Review PR #18 – Search and Filter](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/18)
@@ -79,13 +79,13 @@ Kontribusi:
 
 ## 3. Kontribusi Pengembangan UAS
 
-Pada tahap UAS, aplikasi dikembangkan dengan penambahan struktur data pohon, graph, algoritma traversal, dan Minimum Spanning Tree (MST).
+Pada tahap UAS, aplikasi dikembangkan dengan penambahan struktur data pohon, graph, algoritma traversal, Minimum Spanning Tree (MST), serta pengelolaan data putusan secara dinamis.
 
 ### 3.1 Farhan Nugi Dwirafif
 
-Bertanggung jawab pada pengembangan struktur data pohon dan algoritma MST.
+Bertanggung jawab pada pengembangan struktur data pohon dan algoritma Minimum Spanning Tree.
 
-Kontribusi teknis:
+**Kontribusi teknis:**
 - Mengimplementasikan `BinaryTree` dengan mekanisme level-order insertion.
 - Mengimplementasikan `BinarySearchTree` dengan operasi insert, search, dan delete.
 - Mengembangkan `PutusanBST` untuk pengelolaan data putusan menggunakan BST.
@@ -100,37 +100,48 @@ Kontribusi teknis:
 - [PR #40 – Implement AVL Tree and Unit Tests](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/40)
 - [PR #42 – Implement Kruskal MST and Tests](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/42)
 
+**Technical review UAS yang diberikan:**
+- [Review PR #41 – Graph, BFS, dan DFS](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/41)
+- [Review PR #43 – Integrasi PutusanDataManager](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/43)
+- [Review PR #46 – Pengelolaan Data Putusan Dinamis](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/46)
+
+Pada PR #43, review dilakukan melalui beberapa tahap. Perbaikan diminta terkait konsistensi data dan defensive copy sebelum implementasi akhirnya disetujui.
+
 ### 3.2 Muhammad Nurul Iman
 
-Bertanggung jawab pada pengembangan graph, algoritma traversal, dan integrasi struktur data.
+Bertanggung jawab pada pengembangan graph, algoritma traversal, integrasi struktur data, dan pengelolaan data putusan secara dinamis.
 
-Kontribusi teknis:
+**Kontribusi teknis:**
 - Mengimplementasikan `Graph` menggunakan adjacency list.
 - Mengembangkan algoritma Breadth-First Search (BFS).
 - Mengembangkan algoritma Depth-First Search (DFS).
 - Mengintegrasikan struktur data melalui `PutusanDataManager`.
+- Mengembangkan operasi tambah, hapus, dan ubah data putusan.
+- Memastikan perubahan data memperbarui struktur data yang saling terintegrasi.
 - Mengembangkan pengujian integrasi pengelolaan struktur data.
 - Melakukan pengujian performa graph dan traversal.
-- Menyusun dokumentasi trace dan eksperimen performa.
+- Menambahkan pencatatan statistik vertex dan edge yang diperiksa selama traversal.
 
 **Pull Requests UAS:**
-- [PR #41 – Graph](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/41)
-- [PR #43 – PutusanDataManager](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/43)
-- [PR #45 – Dynamic Management](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/45)
+- [PR #41 – Implement Graph, BFS, and DFS](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/41)
+- [PR #43 – Integrate Putusan Data Structures in Manager](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/43)
+- [PR #46 – Integrate Dynamic Putusan Management](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/46)
+- [PR #47 – Complete UAS Data Structure Implementation and Tests](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/47)
 
 ## 4. Kolaborasi dan Integrasi
 
 Kedua anggota bekerja sama menggunakan Git dan GitHub untuk mengelola pengembangan aplikasi.
 
-Alur kolaborasi:
+**Alur kolaborasi:**
 1. Membuat dan mengerjakan Issue sesuai kebutuhan pengembangan.
 2. Membagi pekerjaan berdasarkan tanggung jawab masing-masing anggota.
 3. Mengembangkan fitur pada branch masing-masing.
 4. Mengirim perubahan melalui Pull Request menuju branch `main`.
-5. Melakukan pemeriksaan dan review terhadap perubahan kode.
-6. Mengintegrasikan fitur yang telah dikembangkan.
-7. Menjalankan pengujian untuk memastikan fitur bekerja sesuai kebutuhan.
-8. Memperbarui dokumentasi proyek berdasarkan implementasi akhir.
+5. Melakukan pemeriksaan dan technical review terhadap perubahan kode.
+6. Memperbaiki implementasi berdasarkan hasil review.
+7. Mengintegrasikan fitur yang telah dikembangkan.
+8. Menjalankan pengujian untuk memastikan fitur bekerja sesuai kebutuhan.
+9. Memperbarui dokumentasi proyek berdasarkan implementasi akhir.
 
 Integrasi dataset dan aplikasi utama pada tahap UTS dilakukan melalui [PR #22 – Add 50 Court Decisions Dataset and Main Application](https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17/pull/22).
 
@@ -140,7 +151,7 @@ Pada tahap UAS, integrasi struktur data dilakukan melalui pengembangan `PutusanD
 
 Pengujian dilakukan untuk memeriksa kebenaran implementasi dan integrasi struktur data.
 
-Cakupan pengujian meliputi:
+**Cakupan pengujian meliputi:**
 - Pengujian operasi dasar struktur data.
 - Pengujian insert, search, dan delete pada struktur data pohon.
 - Pengujian rotasi AVL Tree.
@@ -150,7 +161,7 @@ Cakupan pengujian meliputi:
 - Pengujian integrasi pengelolaan data putusan.
 - Eksperimen performa menggunakan ukuran dataset 10, 25, dan 50 data.
 
-Dokumentasi pendukung pengembangan UAS disimpan pada:
+Dokumentasi pendukung pengembangan disimpan pada:
 - `README.md` — penjelasan proyek, fitur, struktur data, dan cara menjalankan aplikasi.
 - `AI_USAGE.md` — keterbukaan penggunaan bantuan AI.
 - `docs/adr/` — catatan keputusan desain.

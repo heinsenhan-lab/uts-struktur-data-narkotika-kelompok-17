@@ -1,6 +1,6 @@
 # Sistem Pengelolaan Data Putusan Narkotika
 
-Aplikasi berbasis Java untuk mengelola, mencari, memfilter, dan menganalisis data putusan pengadilan terkait perkara narkotika menggunakan implementasi struktur data dan algoritma yang dibuat sendiri.
+Aplikasi berbasis Java untuk mengelola, mencari, memfilter, dan menganalisis data putusan pengadilan terkait perkara narkotika menggunakan implementasi struktur data dan algoritma.
 
 Proyek ini dikembangkan untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kuliah Struktur Data, Program Studi Informatika, Universitas Muhammadiyah Malang, Semester Ganjil 2026/2027.
 
@@ -15,14 +15,14 @@ Proyek ini dikembangkan untuk memenuhi tugas Ujian Akhir Semester (UAS) mata kul
 
 Aplikasi mengelola 50 data putusan perkara narkotika dari Pengadilan Negeri Garut. Dataset disimpan dalam format CSV dan diproses menggunakan struktur data yang diimplementasikan sendiri.
 
-Pengembangan UAS berfokus pada penerapan struktur data pohon, graph, traversal, dan algoritma Minimum Spanning Tree (MST).
+Pengembangan UAS berfokus pada penerapan struktur data pohon, graph, algoritma traversal, dan Minimum Spanning Tree (MST).
 
-Tujuan proyek:
+**Tujuan proyek:**
 
 - Menerapkan struktur data linier dan nonlinier.
 - Mengimplementasikan Binary Tree, Binary Search Tree, dan AVL Tree.
 - Mengimplementasikan Graph menggunakan representasi adjacency list.
-- Menerapkan algoritma Breadth-First Search (BFS) dan Depth-First Search (DFS).
+- Menerapkan Breadth-First Search (BFS) dan Depth-First Search (DFS).
 - Menerapkan algoritma Kruskal untuk membentuk Minimum Spanning Tree atau Minimum Spanning Forest.
 - Menguji kebenaran, integrasi, dan performa struktur data serta algoritma.
 
@@ -36,11 +36,11 @@ Operasi meliputi penambahan, pengambilan, penghapusan, dan pencarian elemen.
 
 ### 2. Stack
 
-Stack menggunakan prinsip LIFO (Last In, First Out) dan digunakan untuk menyimpan riwayat aktivitas.
+Stack menggunakan prinsip LIFO (*Last In, First Out*) dan digunakan untuk menyimpan riwayat aktivitas serta mendukung proses DFS.
 
 ### 3. Queue
 
-Queue menggunakan prinsip FIFO (First In, First Out) dan digunakan untuk mendukung proses traversal BFS.
+Queue menggunakan prinsip FIFO (*First In, First Out*) dan digunakan untuk mendukung proses traversal BFS.
 
 ### 4. Binary Tree
 
@@ -62,11 +62,11 @@ Setiap putusan menjadi vertex. Dua putusan dihubungkan apabila memiliki jenis na
 
 ### 8. Breadth-First Search (BFS)
 
-BFS melakukan traversal graph secara melebar menggunakan Queue.
+BFS melakukan traversal graph secara melebar menggunakan Queue. Algoritma mengunjungi vertex berdasarkan tingkat kedekatannya dari vertex awal.
 
 ### 9. Depth-First Search (DFS)
 
-DFS melakukan traversal graph secara mendalam menggunakan Stack.
+DFS melakukan traversal graph secara mendalam menggunakan Stack. Algoritma menelusuri jalur sedalam mungkin sebelum kembali ke vertex sebelumnya.
 
 ### 10. Kruskal Minimum Spanning Tree
 
@@ -74,13 +74,17 @@ Algoritma Kruskal digunakan untuk memilih edge dengan bobot terkecil tanpa membe
 
 Bobot edge dihitung menggunakan selisih absolut vonis kedua putusan dalam satuan bulan:
 
-`bobot = |vonisA - vonisB|`
+```text
+bobot = |vonisA - vonisB|
+```
 
-Apabila graph tidak terhubung, algoritma menghasilkan Minimum Spanning Forest.
+Implementasi menggunakan Disjoint Set untuk mendeteksi siklus dan menggabungkan komponen.
 
-Implementasi menggunakan Disjoint Set untuk membantu mendeteksi siklus dan menggabungkan komponen.
+Jika graph terhubung, hasilnya berupa Minimum Spanning Tree. Jika graph tidak terhubung, hasilnya berupa Minimum Spanning Forest.
 
-### 11. Analisis Kinerja
+Untuk graph terhubung dengan `n` vertex, MST memiliki `n-1` edge. Untuk graph tidak terhubung dengan `k` komponen, Minimum Spanning Forest memiliki `n-k` edge.
+
+## Analisis Kinerja
 
 Pengujian performa dilakukan menggunakan dataset dengan ukuran 10, 25, dan 50 data putusan.
 
@@ -92,17 +96,16 @@ Metrik pengujian meliputi:
 | AVL Tree | Tinggi tree, jumlah perbandingan, dan jumlah rotasi |
 | Graph BFS | Jumlah vertex dikunjungi dan edge diperiksa |
 | Graph DFS | Jumlah vertex dikunjungi dan edge diperiksa |
-| Kruskal MST | Jumlah edge terpilih, edge ditolak, komponen, total bobot, dan waktu eksekusi |
+| Kruskal MST | Edge terpilih, edge ditolak, jumlah komponen, total bobot, dan waktu eksekusi |
 
 Hasil eksperimen dan analisis lebih lanjut dapat dilihat pada direktori `docs/trace/`.
-Untuk graph terhubung dengan `n` vertex, Minimum Spanning Tree memiliki `n-1` edge. Untuk graph tidak terhubung dengan `k` komponen, hasilnya berupa Minimum Spanning Forest dengan `n-k` edge.
 
 ## Fitur Aplikasi
 
 | Fitur | Keterangan |
 |---|---|
 | Impor data | Membaca dataset putusan dari CSV |
-| Pengelolaan data | Menambah dan menghapus putusan |
+| Pengelolaan data | Menambah, mengubah, dan menghapus putusan |
 | Pencarian | Mencari berdasarkan Case ID atau nomor perkara |
 | Filter | Memfilter berdasarkan jenis narkotika, berat, pasal, dan vonis |
 | Statistik | Menghitung statistik data putusan |
@@ -113,7 +116,7 @@ Untuk graph terhubung dengan `n` vertex, Minimum Spanning Tree memiliki `n-1` ed
 | AVL Tree | Pencarian dan pengelolaan pohon seimbang |
 | Graph | Merepresentasikan hubungan antarputusan |
 | BFS dan DFS | Melakukan traversal graph |
-| Kruskal MST | Menentukan minimum spanning forest |
+| Kruskal MST | Menentukan Minimum Spanning Tree atau Forest |
 
 ## Teknologi
 
@@ -133,25 +136,28 @@ uts-struktur-data-narkotika-kelompok-17/
 ├── docs/
 │   ├── adr/
 │   ├── demo/
-│   └── trace/
+│   ├── trace/
+│   └── data-provenance.csv
 ├── src/
-│   ├── main/java/
-│   │   ├── datastructure/
-│   │   ├── graph/
-│   │   ├── model/
-│   │   ├── mst/
-│   │   ├── repository/
-│   │   ├── service/
-│   │   ├── tree/
-│   │   └── Main.java
-│   └── test/java/
-│       ├── datastructure/
-│       ├── graph/
-│       ├── model/
-│       ├── mst/
-│       ├── repository/
-│       ├── service/
-│       └── tree/
+│   ├── main/
+│   │   └── java/
+│   │       ├── datastructure/
+│   │       ├── graph/
+│   │       ├── model/
+│   │       ├── mst/
+│   │       ├── repository/
+│   │       ├── service/
+│   │       ├── tree/
+│   │       └── Main.java
+│   └── test/
+│       └── java/
+│           ├── datastructure/
+│           ├── graph/
+│           ├── model/
+│           ├── mst/
+│           ├── repository/
+│           ├── service/
+│           └── tree/
 ├── pom.xml
 ├── README.md
 ├── CONTRIBUTIONS.md
@@ -216,13 +222,13 @@ Jalankan perintah berikut dari direktori utama proyek:
 mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=Main
 ```
 
-Alternatifnya, buka proyek melalui IntelliJ IDEA dan jalankan:
+Alternatifnya, buka proyek melalui IntelliJ IDEA dan jalankan file:
 
 ```text
 src/main/java/Main.java
 ```
 
-Pastikan dataset tersedia di:
+Pastikan dataset tersedia pada lokasi:
 
 ```text
 data/putusan-50.csv
@@ -240,7 +246,11 @@ Data bersumber dari Direktori Putusan Mahkamah Agung Republik Indonesia.
 
 Nama terdakwa disamarkan menggunakan kode anonim. Informasi yang tidak ditemukan pada dokumen sumber tidak diperkirakan atau dibuat-buat.
 
-Informasi sumber dan halaman untuk setiap atribut penting dicatat dalam dokumentasi provenance.
+Informasi sumber dan halaman untuk setiap atribut penting dicatat dalam:
+
+```text
+docs/data-provenance.csv
+```
 
 ## Dokumentasi Tambahan
 
@@ -252,8 +262,8 @@ Informasi sumber dan halaman untuk setiap atribut penting dicatat dalam dokument
 
 ## Repository dan Rilis
 
-Repository:
+**Repository:**
 
 https://github.com/heinsenhan-lab/uts-struktur-data-narkotika-kelompok-17
 
-Tag rilis UAS: `uas-v1.0`
+**Tag rilis UAS:** `uas-v1.0`
